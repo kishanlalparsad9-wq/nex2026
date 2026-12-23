@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0">
+        <title>welcome to nexora 2026</title>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #efeded;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .welcome-image{
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        position: relative;
+    }
+
+    .welcome-image img {
+        width: 100%;
+        max-width: 1400%;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+        box-shadow: 0 0 25px
+        #5590e8;
+    }
+
+    /* Three Buttons */
+
+    .nav-buttons {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        display: flex;
+        gap: 12px;
+    }
+
+    .nav-buttons a {
+        padding: 12px 20px;
+        background: #00c8ff;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+        border: 2px solid #00c8ff;
+        border-radius: 25px;
+        box-shadow: 0 0 12px #00c8ff;
+        transition: 0.3s;
+    }
+
+    /*Hover Effect*/
+    .nav-buttons a:hover{
+        background: #00c8ff;
+        color: #000000;
+        box-shadow: 0 0 25px #edf0f1;
+    }
+
+    .back button {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 25px;
+        background: #ff0000;
+        color: #2d0d11;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+        border-radius: 8px;
+        width: fit-content;
+    }
+
+    /*mobile screen*/
+
+    @media(max-width: 600px) {
+        .nav-buttons {
+            top: 20px;
+            right: 20px;
+            gap: 5px;
+        }
+
+        .nav-buttons a {
+            padding: 8px 10px;
+            font-size: 10px;
+        }
+    }
+</style>
+    </head>
+    <body>
+
+        <div class="welcome-image">
+            <img src="img.jpg"
+            alt="welcome to nexora 2026">
+
+            <!--three Navigation Button-->
+
+            <div class="nav-buttons">
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+                <a href="video.html">
+                    Registration
+                </a>
+
+            </div>
+            
+    </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora | Candidate Details</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background:linear-gradient(135deg, #000817,#001b46,#000d24); color: white; }
+header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 1px solid #00d9ff;background: rgba(0, 10,30, 0.95);box-shadow: 0 2px 15px rgba(0, 217, 255, 0.2); }
+.logo { font-size: 25px; font-weight: bold;color:#00d9ff; text-shadow: 0 0 12px #008cff;}
+nav a { color: white; text-decoration: none; margin: 8px; transition: 0.3s;}
+nav a:hover { color: #00d9ff; }
+.container { width: 92%; max-width: 1200px; margin: 35px auto; }
+.heading { font-size: 32px; margin-bottom: 10px;color: #ffffff;text-shadow: 0 0 12px rgba(0,217, 255, 0.4); }
+.subtitle { color: #a9dfff; margin-bottom: 25px; line-height: 1.6; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 28px; }
+.stat-card {background: linear-gradient(145deg,#001b46,#00102b); border: 1px solid white; border-radius: 12px; padding: 22px;box-shadow: 0 0 15px rgba(0, 140, 255, 0.15); }
+.stat-card p { color: #a9dfff; margin-bottom: 12px; }
+.stat-card h2 { color: #00d9ff; font-size: 30px; }
+
+.add-box {background: rgba(0,27, 70, 0.65); border: 1px solid #00afff; border-radius: 12px; padding: 22px; margin-bottom: 28px;box-shadow: 0 0 15px rgba(0, 217,255, 0.1); }
+.add-box h2 { font-size: 20px; margin-bottom: 16px;color: #00d9ff; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.fields label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #a9dfff; }
+input, select { padding: 12px; border: 1px solid #087bff; border-radius: 8px; background: #000d24; color: white; font-size: 15px; }
+input::placeholder { color: #7faed5; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid #00d9ff; outline-offset: 2px;box-shadow: 0 0 10px #008cff; }
+.error { color: #ff7777; font-size: 14px; min-height: 20px; margin-bottom: 8px; }
+
+.btn { display: inline-block; padding: 12px 22px; background:linear-gradient(90deg,#087bff,#00d9ff); color: #001029; text-decoration: none; font-weight: bold; border: none; border-radius: 8px; font-size: 15px; cursor: pointer;transition: 0.3s; }
+.btn:hover { background: white;color: #0057b8;box-shadow: 0 0 18px #00d9ff;transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: #00d9ff; border: 1px solid #00d9ff; }
+.btn.ghost:hover { background: #087bff;color: white; }
+.btn.small { padding: 7px 12px; font-size: 13px; background: transparent; color: #00d9ff; border: 1px solid #00d9ff; }
+.btn.small:hover { background: #087bff; color: white; }
+
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.toolbar input { flex: 1; min-width: 200px; }
+
+.table-box { overflow-x: auto; border: 1px solid white; border-radius: 12px;background: #000d24;box-shadow: 0 0 15px rgba(0, 140, 255, 0.15); }
+table { width: 100%; min-width: 1050px; border-collapse: collapse; }
+th, td { padding: 16px 14px; text-align: left; border-bottom: 1px solid #123b68; font-size: 14px; }
+th { background: #00275a; color: #00d9ff; }
+tbody tr:hover { background: #00234d; }
+.status { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #003c66; color: #00d9ff;border: 1px solid #00afff; font-size: 12px; }
+.empty { text-align: center; padding: 25px; color: #a9dfff; }
+
+.buttons { text-align: center; margin: 30px 0; }
+.buttons .btn { margin: 7px; }
+footer { background: #000817; padding: 22px; text-align: center; color: #00d9ff;border-top: 1px solid #087bff; }
+
+@media (max-width: 600px) {
+    header { justify-content: center; }
+    .heading { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">NEXORA 2026</div>
+    <nav>
+       
+    </nav>
+</header>
+
+<main class="container">
+    <h1 class="heading">Candidate Details</h1>
+    <p class="subtitle">Nexora 2026 Seminar — Registered Participants Directory</p>
+
+    <section class="stats">
+        <div class="stat-card"><p>Total Participants</p><h2 id="totalCount">0</h2></div>
+        <div class="stat-card"><p>Registered</p><h2 id="registeredCount">0</h2></div>
+        <div class="stat-card"><p>Academic Years</p><h2 id="yearCount">0</h2></div>
+    </section>
+
+    <section class="add-box">
+        <h2>Add a candidate</h2>
+        <div class="fields">
+            <label>Full name *
+                <input type="text" id="nameInput" placeholder="Enter Your Full Name" maxlength="60">
+            </label>
+            <label>Email
+                <input type="email" id="emailInput" placeholder="name@example.com">
+            </label>
+            <label>Mobile
+                <input type="tel" id="mobileInput" placeholder="10-digit number" maxlength="15">
+            </label>
+            <label>Institution
+                <input type="text" id="instInput" placeholder="Institute Name">
+            </label>
+            <label>Course
+                <input type="text" id="courseInput" placeholder="HI-">
+            </label>
+            <label>Year
+                <select id="yearInput">
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+
+                </select>
+            </label>
+        </div>
+        <p class="error" id="errorMsg" role="alert"></p>
+        <button class="btn" id="addBtn" type="button">Add candidate</button>
+    </section>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search by name, ID, email or college..." aria-label="Search candidates">
+        <select id="yearFilter" aria-label="Filter by academic year">
+            <option value="All">All Years</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+        </select>
+        <button class="btn ghost" id="clearBtn" type="button">Remove all</button>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reg. ID</th><th>Full Name</th><th>Email Address</th><th>Mobile Number</th>
+                    <th>Institution</th><th>Course</th><th>Year</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="candidateTable"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty" hidden>No candidates yet. Add one above.</div>
+    </div>
+
+    <div class="buttons">
+        <a href="image.html" class="btn">Back to Home</a>
+        <a href="registration.html" class="btn">Register Now</a>
+    </div>
+</main>
+
+<footer>© 2026 Nexora | From Learning to Innovation</footer>
+
+<script>
+const STORAGE_KEY = "nexora_candidates";
+
+const defaults = [
+    { id: "NX001", name: "Aarav Kumar", email: "aarav@example.com", mobile: "9000000001", institution: "ABC College", course: "BCA", year: "1st Year", status: "Registered" },
+    { id: "NX002", name: "Priya Sharma", email: "priya@example.com", mobile: "9000000002", institution: "XYZ Institute", course: "B.Tech", year: "2nd Year", status: "Registered" }
+];
+
+// "Fake database": saved in the browser's localStorage so it survives refresh.
+function load() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return defaults.slice();
+}
+function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates)); } catch (e) {}
+}
+
+let candidates = load();
+let nextNumber = candidates.reduce((max, c) => Math.max(max, parseInt(c.id.replace("NX", ""), 10) || 0), 0) + 1;
+
+const table = document.getElementById("candidateTable");
+const searchInput = document.getElementById("searchInput");
+const yearFilter = document.getElementById("yearFilter");
+const errorMsg = document.getElementById("errorMsg");
+
+function render() {
+    const query = searchInput.value.toLowerCase().trim();
+    const year = yearFilter.value;
+
+    const filtered = candidates.filter(c =>
+        Object.values(c).join(" ").toLowerCase().includes(query) &&
+        (year === "All" || c.year === year)
+    );
+
+    table.replaceChildren();
+
+    filtered.forEach(c => {
+        const row = document.createElement("tr");
+        [c.id, c.name, c.email || "—", c.mobile || "—", c.institution || "—", c.course || "—", c.year].forEach(v => {
+            const td = document.createElement("td");
+            td.textContent = v;
+            row.appendChild(td);
+        });
+
+        const statusTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "status";
+        badge.textContent = c.status;
+        statusTd.appendChild(badge);
+        row.appendChild(statusTd);
+
+        const actionTd = document.createElement("td");
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn small";
+        del.textContent = "Remove";
+        del.setAttribute("aria-label", "Remove " + c.name);
+        del.addEventListener("click", () => removeCandidate(c.id));
+        actionTd.appendChild(del);
+        row.appendChild(actionTd);
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("emptyMessage").hidden = filtered.length !== 0;
+    document.getElementById("totalCount").textContent = candidates.length;
+    document.getElementById("registeredCount").textContent = candidates.filter(c => c.status === "Registered").length;
+    document.getElementById("yearCount").textContent = new Set(candidates.map(c => c.year)).size;
+}
+
+function addCandidate() {
+    const name = document.getElementById("nameInput").value.trim();
+    const email = document.getElementById("emailInput").value.trim();
+    const mobile = document.getElementById("mobileInput").value.trim();
+
+    if (!name) { errorMsg.textContent = "Enter a name to add a candidate."; return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { errorMsg.textContent = "Enter a valid email address."; return; }
+    errorMsg.textContent = "";
+
+    candidates.push({
+        id: "NX" + String(nextNumber++).padStart(3, "0"),
+        name,
+        email,
+        mobile,
+        institution: document.getElementById("instInput").value.trim(),
+        course: document.getElementById("courseInput").value.trim(),
+        year: document.getElementById("yearInput").value,
+        status: "Registered"
+    });
+
+    save();
+    ["nameInput", "emailInput", "mobileInput", "instInput", "courseInput"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("nameInput").focus();
+    render();
+}
+
+function removeCandidate(id) {
+    candidates = candidates.filter(c => c.id !== id);
+    save();
+    render();
+}
+
+document.getElementById("addBtn").addEventListener("click", addCandidate);
+document.getElementById("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") addCandidate(); });
+document.getElementById("clearBtn").addEventListener("click", () => {
+    if (candidates.length && confirm("Remove all candidates?")) {
+        candidates = [];
+        save();
+        render();
+    }
+});
+searchInput.addEventListener("input", render);
+yearFilter.addEventListener("change", render);
+
+render();
+</script>
+</body>
+</html>

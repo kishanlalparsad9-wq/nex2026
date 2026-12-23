@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora | Register</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background:linear-gradient(135deg,#000817,#001b46,#000d24);color: white;}
+ .navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 32px; background: #000d24; border-bottom: 1px solid #00d9ff; }
+.logo { color: #00d9ff; font-size: 24px; font-weight: bold; }
+.nav-links { display: flex; gap: 12px; }
+.nav-links a { color: #00d9ff; border: 1px solid #00d9ff; border-radius: 8px; padding: 8px 18px; text-decoration: none; }
+.nav-links a:hover, .nav-links a:focus { background: #00d9ff; color: #000d24; }    
+.container { width: 92%; max-width: 640px; margin: 35px auto; }
+.heading { font-size: 32px; margin-bottom: 10px;color: white; }
+.subtitle { color: #a9dfff; margin-bottom: 25px; line-height: 1.6; }
+form { border: 1px solid #00d9ff; border-radius: 12px; padding: 24px; display: grid; gap: 16px;background: rgba(0,27, 70, 0.65);box-shadow: 0 0 15px rgba(0, 217,255, 0.15); }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #a9dfff; }
+input, select { padding: 12px; border: 1px solid #087bff; border-radius: 8px; background:#000d24;color: white; font-size: 15px; }
+input::placeholder { color: #7faed5; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid #00d9ff; outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.msg { min-height: 20px; font-size: 14px; }
+.msg.error { color: #ff7777; }
+.msg.ok { color: #00d9ff; }
+.btn { display: inline-block; padding: 12px 22px; background: linear-gradient(90deg,#087bff,#00d9ff); color: #001029; text-decoration: none; font-weight: bold; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; text-align: center; }
+.btn:hover { background: white;color: #0057b8; }
+.btn.ghost { background: transparent; color: #00d9ff; border: 1px solid #00d9ff; }
+.btn.ghost:hover { background: #087bff;color: white; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+footer { background: #000d24; padding: 22px; text-align: center; margin-top: 40px;color: #00d9ff;border-top: 1px solid #087bff; }
+@media (max-width: 600px) { header { justify-content: center; } .row { grid-template-columns: 1fr; } .heading { font-size: 27px; } }
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">Nexora 2026</div>
+    <div class="nav-links">
+        <a href="image.html">Home</a>
+        <a href="about.html">About Us</a>
+    </div>
+</nav>
+
+
+<main class="container">
+    <h1 class="heading">Register</h1>
+    <p class="subtitle">Nexora 2026 Seminar — fill in your details to reserve a seat.</p>
+
+    <form id="regForm" novalidate>
+        <label>Full name *
+            <input type="text" id="name" placeholder="Enter Your Full Name" maxlength="60" required>
+        </label>
+        <label>Email *
+            <input type="email" id="email" placeholder="name@example.com" required>
+        </label>
+        <div class="row">
+            <label>Mobile *
+                <input type="tel" id="mobile" placeholder="10-digit number" maxlength="10" inputmode="numeric" required>
+            </label>
+            <label>Year *
+                <select id="year">
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                  
+                </select>
+            </label>
+        </div>
+        <div class="row">
+            <label>Institution *
+                <input type="text" id="institution" placeholder="Institute Name" required>
+            </label>
+            <label>Course *
+                <input type="text" id="course" placeholder="HI" required>
+            </label>
+        </div>
+
+        <p class="msg" id="msg" role="alert"></p>
+
+        <div class="actions">
+            <button class="btn" type="submit">Register</button>
+            <a class="btn ghost" href="candidate.html">View candidates</a>
+        </div>
+    </form>
+</main>
+
+<footer>© 2026 Nexora | From Learning to Innovation</footer>
+
+<script>
+// Same key as candidates.html, so both pages share one "database".
+const STORAGE_KEY = "nexora_candidates";
+
+function loadCandidates() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return [];
+}
+
+function saveCandidates(list) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+const form = document.getElementById("regForm");
+const msg = document.getElementById("msg");
+
+function show(text, type) {
+    msg.textContent = text;
+    msg.className = "msg " + type;
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const institution = document.getElementById("institution").value.trim();
+    const course = document.getElementById("course").value.trim();
+    const year = document.getElementById("year").value;
+
+    if (!name || !email || !mobile || !institution || !course) {
+        show("Fill in all fields marked with *.", "error"); return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        show("Enter a valid email address.", "error"); return;
+    }
+    if (!/^\d{10}$/.test(mobile)) {
+        show("Enter a 10-digit mobile number.", "error"); return;
+    }
+
+    const candidates = loadCandidates();
+
+    if (candidates.some(c => c.email && c.email.toLowerCase() === email.toLowerCase())) {
+        show("This email is already registered.", "error"); return;
+    }
+
+    const lastNumber = candidates.reduce(
+        (max, c) => Math.max(max, parseInt(String(c.id).replace("NX", ""), 10) || 0), 0
+    );
+    const id = "NX" + String(lastNumber + 1).padStart(3, "0");
+
+    candidates.push({ id, name, email, mobile, institution, course, year, status: "Registered" });
+
+    if (!saveCandidates(candidates)) {
+        show("Could not save. Check that your browser allows site storage.", "error"); return;
+    }
+
+    form.reset();
+    show("Registered! Your ID is " + id + ".", "ok");
+});
+</script>
+</body>
+</html>

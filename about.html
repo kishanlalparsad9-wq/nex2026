@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora 2026 | About Us</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #03132d;
+    color: white;
+}
+
+header {
+    background: #061b3b;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #00d9ff;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+}
+
+nav a:hover {
+    color: #00d9ff;
+}
+
+.heading {
+    text-align: center;
+    padding: 30px 10px;
+    color: #00d9ff;
+    font-size: 36px;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: min(65vw, 450px);
+    min-height: 150px;
+    margin: 0 auto 35px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 2px solid #00bfff;
+    box-shadow: 0 0 20px #0066aa;
+}
+
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.slides img {
+    width: 100%;
+    height: 100%;
+    flex: 0 0 100%;
+    object-fit: cover;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 50%;
+    padding: 12px 17px;
+    background: rgba(0, 15, 40, 0.8);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+
+.dots {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #00d9ff;
+    transform: scale(1.2);
+}
+
+.buttons {
+    text-align: center;
+    margin: 25px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 8px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #03132d;
+    background: #00d9ff;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #061b3b;
+    color: #c6d9f5;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    .heading {
+        font-size: 28px;
+    }
+
+    .slider {
+        width: 96%;
+        min-height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXORA 2026</div>
+    <nav>
+       
+        </nav>
+</header>
+
+<h1 class="heading">Explore Nexora</h1>
+
+<div class="slider">
+
+    <div class="slides" id="slides">
+        <img src="img4.jpg" alt="Nexora 2026 banner">
+        <img src="img1.jpg" alt="Seminar image 1">
+        <img src="img2.jpg" alt="Seminar image 2">
+        <img src="img3.jpg" alt="Seminar image 3">
+    </div>
+
+    <button class="arrow prev"
+        onclick="moveSlide(-1)" aria-label="Previous image">
+        &#10094;
+    </button>
+
+    <button class="arrow next"
+        onclick="moveSlide(1)" aria-label="Next image">
+        &#10095;
+    </button>
+
+    <div class="dots" id="dots"></div>
+</div>
+
+<div class="buttons">
+    <a href="image.html" class="btn">Back to Home</a>
+    <a href="registration.html" class="btn">Register Now</a>
+</div>
+
+<footer>
+    © 2026 Nexora | From Learning to Innovation
+</footer>
+
+<script>
+const slides = document.getElementById("slides");
+const images = slides.querySelectorAll("img");
+const dotsContainer = document.getElementById("dots");
+
+let current = 0;
+let timer;
+
+images.forEach((image, index) => {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "Show image " + (index + 1));
+    dot.onclick = () => showSlide(index);
+    dotsContainer.appendChild(dot);
+});
+
+const dots = dotsContainer.querySelectorAll(".dot");
+
+function showSlide(index) {
+    current = (index + images.length) % images.length;
+
+    slides.style.transform =
+        "translateX(-" + (current * 100) + "%)";
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === current);
+    });
+
+    restartTimer();
+}
+
+function moveSlide(direction) {
+    showSlide(current + direction);
+}
+
+function restartTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+        showSlide(current + 1);
+    }, 4000);
+}
+
+showSlide(0);
+</script>
+
+</body>
+</html>
+
